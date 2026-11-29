@@ -368,6 +368,11 @@
       <div class="wd-tags">${L(['出版合約', '品牌 IP 改編', '企業插畫'], ['Publishing', 'Brand IP adaptation', 'Corporate illustration'], ['출판', '브랜드 IP 각색', '기업 일러스트']).map(t => `<span class="chip">${t}</span>`).join('')}</div>
       <div class="jt-btns"><a class="btn btn-p mail" href="mailto:${EMAIL}">${EMAIL} <span>↗</span></a><span class="jt-note">${L('目前不接受私人或個人委託（非商委託）。', 'We are not currently taking private or personal commissions.', '현재 개인 의뢰(비상업 의뢰)는 받지 않습니다.')}</span></div>
       <div class="jt-ext"><small>${L('外部 · 編劇', 'EXTERNAL · WRITER', '외부 · 각본')}</small><span><b>${L('十八日', '18xDay', '18xDay')}</b> 18xDay ｜ ${L('合作作品《就要弄死你》', 'Collaboration — I’m Going to Kill You', '협업작 《너를 죽여줄게》')}</span></div>
+      <div class="jt-hours">
+        <h4>${L('營業時間', 'Business hours', '운영 시간')}</h4>
+        <p>${L('週一至週五（台灣時間）', 'Monday to Friday (Taiwan time)', '월요일~금요일 (대만 시간)')}</p>
+        <p class="jt-hours-time"><time datetime="13:00">${L('下午 1 點', '1:00 PM', '오후 1시')}</time>${L('至', ' to ', ' ~ ')}<time datetime="20:00">${L('晚上 8 點', '8:00 PM', '오후 8시')}</time></p>
+      </div>
     </div>`;
   }
   function sJoin() {

@@ -290,6 +290,13 @@ html[lang=en] .jt-sub{letter-spacing:.12em}
 .jt-ext{border-top:1px solid var(--ln);padding-top:12px;font-size:13px;line-height:1.8;color:var(--tx);display:flex;flex-direction:column}
 .jt-ext small{font-family:var(--fe);font-size:10px;letter-spacing:.16em;color:var(--g)}
 .jt-ext b{color:#fff}
+.jt-hours{border-top:1px solid var(--ln);padding-top:.625rem;line-height:1.5}
+.jt-hours h4{margin:0 0 .25rem;color:var(--o);font-size:.875rem;font-weight:700}
+.jt-hours p{margin:0;color:var(--tx);font-size:.875rem}
+.jt-hours .jt-hours-time{color:#fff;font-size:1rem;font-weight:700}
+.gh-stage[data-n="7"]:has(.jt-c){overflow-y:auto;scrollbar-width:none}
+.s7:has(.jt-c){position:relative;inset:auto;display:grid;height:auto;min-height:100%}
+.s7:has(.jt-c) .s7-f{height:auto;min-height:0}
 .s7-foot{display:flex;gap:6px 20px;flex-wrap:wrap;align-items:center;font-family:var(--fe);font-size:12px;color:var(--g)}
 .s7-foot button{cursor:pointer;border:0;background:transparent;color:var(--g);font-size:12px;padding:0;min-height:24px}
 .s7-foot button:hover{color:var(--o)}
