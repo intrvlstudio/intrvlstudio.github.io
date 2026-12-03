@@ -12,29 +12,32 @@ const photoSizes = {
 const money = amount => 'NT$ ' + amount;
 const official = 'https://www.comicworld.com.tw/HotNews/1026';
 const listKey = 'cwt74-list';
+const listNumberKey = listKey + '-number';
+const listNumberAlphabet = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const listNumberPattern = new RegExp('^[' + listNumberAlphabet + ']{4}-[' + listNumberAlphabet + ']{4}$');
 const categories = ['全部', '組合購', '單件', '新刊', '紙品', '既刊', '角色周邊', '生活小物'];
 const products = [
-  ['book', '多加糖＋', '新刊', 300, 'B5・48 頁｜彩色封面、黑白內頁、膠裝'],
-  ['bundle', 'CWT74 新品組合包', '組合購', 450, '《多加糖＋》新刊 1 本＋黑白圓角厚卡組 1 包。', 500],
-  ['cards', '黑白圓角厚卡組', '紙品', 200, '每包 6 張，固定 5 張＋隨機 1 張。隨機卡共 3 款，問號為未公開卡面示意。'],
-  ['postcard', '明信片', '紙品', 50, '全版插畫，共 2 款，價格為單張。', null, ['postcard','postcard-b']],
-  ['cats', '飯友組合購', '組合購', 180, '餅乾貓貓厚磚飯友，問號款與搖搖款各 1。', 200, ['cat-a', 'cat-b']],
-  ['cat-a', '餅乾貓貓厚磚飯友・問號款', '角色周邊', 100, '5 × 5 cm 壓克力厚磚。'],
-  ['cat-b', '餅乾貓貓厚磚飯友・搖搖款', '角色周邊', 100, '餅乾貓貓系列厚磚飯友。'],
-  ['stand-pair', '就要弄死你立牌組合購', '組合購', 220, '強盜與小偷角色立牌各 1。', 240, ['stands']],
-  ['stand-a', '就要弄死你・強盜立牌', '角色周邊', 120, '粉髮角色立牌。'],
-  ['stand-b', '就要弄死你・小偷立牌', '角色周邊', 120, '黑髮角色立牌。'],
-  ['g77-195', '多加糖 EXTRA SUGAR', '既刊', 100, 'A5・24 頁。'],
-  ['g77-194', '窺 PRY：誘惑我的老公', '既刊', 200, 'B5・24 頁・全彩。'],
-  ['g77-116', 'EXORCISM', '既刊', 250, '32 頁膠裝，附 3 張 A6 明信片。贈完為止。'],
-  ['g77-115', '就要弄死你 CWT72 特別篇', '既刊', 250, 'B5・24 頁・全彩膠裝，附 2 張 A6 明信片。贈完為止。'],
-  ['g77-190', '就要弄死你 CWT72 單面小卡組', '紙品', 40, '單面 4 款一套。'],
-  ['g77-191', '外送夥伴即將抵達・雙面小卡組', '紙品', 50, '雙面 4 款一套。'],
-  ['g77-123', '外送夥伴即將抵達・豪華組合包', '紙品', 200, 'A6 明信片 3 款、全斷貼紙 9 款、PVC 透卡與特別包裝。'],
-  ['g77-122', '外送夥伴即將抵達・提式杯套', '生活小物', 200, '提式杯套，烏力複合布。'],
-  ['g77-121', '就要弄死你・小偷周文 A3 海報', '紙品', 100, 'A3 角色海報。'],
-].map(([id, name, category, price, spec, regular, images]) => ({
-  id, name, category, price, spec, regular,
+  ['book', 'B01', '多加糖＋', '新刊', 300, 'B5・48 頁｜彩色封面、黑白內頁、膠裝'],
+  ['bundle', 'A01', 'CWT74 新品組合包', '組合購', 450, '《多加糖＋》新刊 1 本＋黑白圓角厚卡組 1 包。', 500],
+  ['cards', 'B02', '黑白圓角厚卡組', '紙品', 200, '每包 6 張，固定 5 張＋隨機 1 張。隨機卡共 3 款，問號為未公開卡面示意。'],
+  ['postcard', 'B03', '明信片', '紙品', 50, '全版插畫，共 2 款，價格為單張。', null, ['postcard','postcard-b']],
+  ['cats', 'A02', '飯友組合購', '組合購', 180, '餅乾貓貓厚磚飯友，問號款與搖搖款各 1。', 200, ['cat-a', 'cat-b']],
+  ['cat-a', 'B04', '餅乾貓貓厚磚飯友・問號款', '角色周邊', 100, '5 × 5 cm 壓克力厚磚。'],
+  ['cat-b', 'B05', '餅乾貓貓厚磚飯友・搖搖款', '角色周邊', 100, '餅乾貓貓系列厚磚飯友。'],
+  ['stand-pair', 'A03', '就要弄死你立牌組合購', '組合購', 220, '強盜與小偷角色立牌各 1。', 240, ['stands']],
+  ['stand-a', 'B06', '就要弄死你・強盜立牌', '角色周邊', 120, '粉髮角色立牌。'],
+  ['stand-b', 'B07', '就要弄死你・小偷立牌', '角色周邊', 120, '黑髮角色立牌。'],
+  ['g77-195', 'B08', '多加糖 EXTRA SUGAR', '既刊', 100, 'A5・24 頁。'],
+  ['g77-194', 'B09', '窺 PRY：誘惑我的老公', '既刊', 200, 'B5・24 頁・全彩。'],
+  ['g77-116', 'B10', 'EXORCISM', '既刊', 250, '32 頁膠裝，附 3 張 A6 明信片。贈完為止。'],
+  ['g77-115', 'B11', '就要弄死你 CWT72 特別篇', '既刊', 250, 'B5・24 頁・全彩膠裝，附 2 張 A6 明信片。贈完為止。'],
+  ['g77-190', 'B12', '就要弄死你 CWT72 單面小卡組', '紙品', 40, '單面 4 款一套。'],
+  ['g77-191', 'B13', '外送夥伴即將抵達・雙面小卡組', '紙品', 50, '雙面 4 款一套。'],
+  ['g77-123', 'A04', '外送夥伴即將抵達・豪華組合包', '紙品', 200, 'A6 明信片 3 款、全斷貼紙 9 款、PVC 透卡與特別包裝。'],
+  ['g77-122', 'B14', '外送夥伴即將抵達・提式杯套', '生活小物', 200, '提式杯套，烏力複合布。'],
+  ['g77-121', 'B15', '就要弄死你・小偷周文 A3 海報', '紙品', 100, 'A3 角色海報。'],
+].map(([id, productNumber, name, category, price, spec, regular, images]) => ({
+  id, productNumber, name, category, price, spec, regular,
   images: images ?? [id],
   group: category === '組合購' || id === 'g77-123' ? 'bundle' : 'single',
 }));
@@ -143,6 +146,7 @@ let pickImageOpener;
 let pickImageURL;
 let pickImageShareData;
 let pickImageRun = 0;
+let unsavedListNumber;
 
 function priceLabel(product) {
   return (product.regular ? '<s>' + money(product.regular) + '</s> ' : '') + money(product.price);
@@ -553,6 +557,32 @@ function pickImageIsOpen() {
   return pickImageDialog.open || !pickImagePage.hidden;
 }
 
+function getPickListNumber(entries) {
+  const signature = JSON.stringify(entries
+    .map(({ productNumber, quantity, unitPrice }) => [productNumber, quantity, unitPrice])
+    .sort(([first], [second]) => first.localeCompare(second)));
+  let record = unsavedListNumber;
+  try { record ??= JSON.parse(localStorage.getItem(listNumberKey)); } catch {}
+  if (record?.signature === signature && listNumberPattern.test(record.code)) return record.code;
+
+  const randomBytes = new Uint8Array(8);
+  let code;
+  do {
+    const characters = Array.from(crypto.getRandomValues(randomBytes),
+      byte => listNumberAlphabet[byte % listNumberAlphabet.length]).join('');
+    code = characters.slice(0, 4) + '-' + characters.slice(4);
+  } while (code === record?.code);
+
+  record = {signature, code};
+  try {
+    localStorage.setItem(listNumberKey, JSON.stringify(record));
+    unsavedListNumber = undefined;
+  } catch {
+    unsavedListNumber = record;
+  }
+  return code;
+}
+
 async function generatePickImage() {
   const run = ++pickImageRun;
   resetPickImage();
@@ -562,17 +592,19 @@ async function generatePickImage() {
   }
   pickImageStatus.textContent = '正在生成點貨圖…';
   const entries = [...quantities].map(([id, quantity]) => {
-    const {name, price: unitPrice} = items.get(id);
-    return {name, quantity, unitPrice};
+    const {productNumber, name, price: unitPrice} = items.get(id);
+    return {productNumber, name, quantity, unitPrice};
   });
   try {
-    const blob = await createPickListJpeg(entries);
+    const listNumber = getPickListNumber(entries);
+    const blob = await createPickListJpeg(entries, listNumber);
     if (run !== pickImageRun || !pickImageIsOpen()) return;
     if (!blob?.size || blob.type !== 'image/jpeg') throw new Error('Empty or invalid JPG');
     pickImageURL = URL.createObjectURL(blob);
     pickImage.src = pickImageURL;
     await pickImage.decode();
     if (run !== pickImageRun || !pickImageIsOpen()) return;
+    pickImage.alt = 'CWT74 點貨清單 JPG，清單編號 ' + listNumber;
     pickImageDownload.href = pickImageURL;
     pickImageShareData = getPickImageShareData(blob);
     pickImageShare.hidden = !pickImageShareData;

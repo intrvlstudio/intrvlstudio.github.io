@@ -1,5 +1,6 @@
-async function createPickListJpeg(entries) {
-  if (!entries.length || entries.some(({ name, quantity, unitPrice }) =>
+async function createPickListJpeg(entries, listNumber) {
+  if (!listNumber || !entries.length || entries.some(({ productNumber, name, quantity, unitPrice }) =>
+    typeof productNumber !== 'string' || !productNumber.trim() ||
     typeof name !== 'string' || !name.trim() ||
     !Number.isSafeInteger(quantity) || quantity <= 0 ||
     !Number.isSafeInteger(unitPrice) || unitPrice < 0
@@ -10,7 +11,9 @@ async function createPickListJpeg(entries) {
   const width = 960;
   const margin = 52;
   const textWidth = width - margin * 2;
-  const tableTop = 320;
+  const tableTop = 380;
+  const numberLeft = margin + 22;
+  const nameLeft = 212;
   const nameFont = 38;
   const lineHeight = 49;
   const ink = '#251a18';
@@ -30,6 +33,15 @@ async function createPickListJpeg(entries) {
   if (!context) throw new Error('瀏覽器無法繪製點貨清單');
 
   function wrapName(name, maxWidth) {
+    name = name.trim();
+    if (context.measureText(name).width <= maxWidth) return [name];
+
+    const [mainName, suffix, extra] = name.split('・');
+    if (mainName && suffix && extra === undefined) {
+      const preferredLines = [mainName + '・', suffix];
+      if (preferredLines.every(line => context.measureText(line).width <= maxWidth)) return preferredLines;
+    }
+
     const lines = [];
     let line = '';
     for (const token of name.match(/[A-Za-z0-9]+|\s+|[^\s]/gu)) {
@@ -45,11 +57,11 @@ async function createPickListJpeg(entries) {
 
   const largestQuantity = Math.max(...entries.map(({ quantity }) => number.format(quantity).length));
   const quantityColumn = largestQuantity > 8 ? 275 : 170;
-  const nameWidth = textWidth - quantityColumn - 68;
+  const nameWidth = width - margin - quantityColumn - 24 - nameLeft;
   context.font = font(nameFont, 700);
-  const rows = entries.map(({ name, quantity }) => {
+  const rows = entries.map(({ productNumber, name, quantity }) => {
     const lines = wrapName(name, nameWidth);
-    return { lines, quantity: number.format(quantity), height: Math.max(100, 34 + lines.length * lineHeight) };
+    return { productNumber, lines, quantity: number.format(quantity), height: Math.max(100, 34 + lines.length * lineHeight) };
   });
   const rowsEnd = tableTop + rows.reduce((height, row) => height + row.height, 0);
   canvas.height = rowsEnd + 236;
@@ -69,7 +81,7 @@ async function createPickListJpeg(entries) {
   }
 
   rectangle(0, 0, width, canvas.height, '#fff');
-  rectangle(0, 0, width, 244, blue);
+  rectangle(0, 0, width, 304, blue);
   rectangle(0, 0, width, 10, '#ff8c42');
   text('CWT74  ／  之間工作室', margin, 59, { size: 31, color: '#fff' });
   text('點貨清單', margin, 129, { size: 72, weight: 900, color: '#fff' });
@@ -77,21 +89,26 @@ async function createPickListJpeg(entries) {
   text('J21–J22', width - margin, 127, { size: 62, weight: 900, color: '#fff', align: 'right' });
   rectangle(margin, 179, textWidth, 1, '#91a0b0');
   text('12/12（六）  臺大綜合體育館 1F・J 區', margin, 211, { size: 31, color: '#fff' });
+  rectangle(margin, 235, textWidth, 1, '#91a0b0');
+  text('清單編號', margin, 267, { size: 28, color: '#fff' });
+  text(listNumber, 188, 267, { size: 37, weight: 900, color: '#fff' });
 
-  const rowLeft = margin + 22;
   const quantityCenter = width - margin - quantityColumn / 2;
-  text('商品', rowLeft, 285, { size: 28, color: muted });
-  text('數量', quantityCenter, 285, { size: 28, color: muted, align: 'center' });
+  text('商品編號', numberLeft, 345, { size: 28, color: muted });
+  text('商品', nameLeft, 345, { size: 28, color: muted });
+  text('數量', quantityCenter, 345, { size: 28, color: muted, align: 'center' });
 
   let rowTop = tableTop;
   for (const [index, row] of rows.entries()) {
     rectangle(margin, rowTop, textWidth, row.height, index % 2 === 0 ? '#f0f3f6' : '#fff');
     rectangle(margin, rowTop, textWidth, 1, '#d4dce4');
+    const rowCenter = rowTop + row.height / 2;
     const firstLineY = rowTop + (row.height - (row.lines.length - 1) * lineHeight) / 2;
+    text(row.productNumber, numberLeft, rowCenter, { size: 38, weight: 800, color: blue });
     row.lines.forEach((line, position) => {
-      text(line, rowLeft, firstLineY + position * lineHeight, { size: nameFont, maxWidth: nameWidth });
+      text(line, nameLeft, firstLineY + position * lineHeight, { size: nameFont, maxWidth: nameWidth });
     });
-    text(row.quantity, quantityCenter, rowTop + row.height / 2, {
+    text(row.quantity, quantityCenter, rowCenter, {
       size: 58, weight: 900, align: 'center', maxWidth: quantityColumn - 28,
     });
     rowTop += row.height;
@@ -100,8 +117,8 @@ async function createPickListJpeg(entries) {
   const totalQuantity = entries.reduce((sum, item) => sum + BigInt(item.quantity), 0n);
   const totalPrice = entries.reduce((sum, item) => sum + BigInt(item.quantity) * BigInt(item.unitPrice), 0n);
   rectangle(margin, rowsEnd + 14, textWidth, 92, '#e1e8ee');
-  text('共 ' + number.format(totalQuantity) + ' 件', rowLeft, rowsEnd + 60, { size: 35, maxWidth: 340 });
-  text('預估合計  NT$ ' + number.format(totalPrice), width - rowLeft, rowsEnd + 60, {
+  text('共 ' + number.format(totalQuantity) + ' 件', numberLeft, rowsEnd + 60, { size: 35, maxWidth: 340 });
+  text('預估合計  NT$ ' + number.format(totalPrice), width - numberLeft, rowsEnd + 60, {
     size: 35, maxWidth: 465, align: 'right',
   });
   text('請出示本圖給攤位外場人員點貨，現場結帳。', margin, rowsEnd + 151, { size: 30 });
