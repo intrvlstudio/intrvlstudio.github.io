@@ -1,6 +1,23 @@
 {
-  "version": "20261018",
+  "version": "20261202",
   "posts": [
+    {
+      "id": "2026-12-02-cwt74-catalog",
+      "date": "2026-12-02",
+      "cat": "event",
+      "url": "/cwt74/",
+      "image": "/assets/news/cwt74-ticket.webp",
+      "title": {
+        "zh": "CWT74 台北場｜之間工作室商品型錄",
+        "en": "CWT74 Taipei | INTRVL Studio Merchandise Catalogue",
+        "ko": "CWT74 타이베이 | INTRVL Studio 굿즈 카탈로그"
+      },
+      "body": {
+        "zh": "12 月 12 日，臺大綜合體育館 1F J21–J22。查看新刊《多加糖＋》、圓角厚卡與其他展售商品。",
+        "en": "December 12 at National Taiwan University Sports Center, 1F, booths J21–J22. Browse our new comic, rounded art cards and other convention merchandise.",
+        "ko": "12월 12일, 국립타이완대학교 체육관 1층 J21–J22. 신간 만화와 라운드 카드 등 행사 판매 상품을 둘러보세요."
+      }
+    },
     {
       "id": "2026-10-11-be-my-portfolio-live",
       "date": "2026-10-11",

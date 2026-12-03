@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="之間工作室 CWT74 台北場商品型錄，查看新刊、圓角厚卡、角色周邊及 12 月 12 日找攤資訊。">
+  <title>CWT74 商品型錄｜之間工作室</title>
+  <link rel="canonical" href="https://www.intrvlstudio.cc/cwt74/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="之間工作室 INTRVL Studio">
+  <meta property="og:title" content="CWT74 商品型錄｜之間工作室">
+  <meta property="og:description" content="查看新刊、圓角厚卡、角色周邊及 12 月 12 日找攤資訊。">
+  <meta property="og:url" content="https://www.intrvlstudio.cc/cwt74/">
+  <meta property="og:image" content="https://www.intrvlstudio.cc/cwt74/assets/ticket.webp">
+  <meta property="og:image:alt" content="CWT74 台北場之間工作室展會票券主視覺">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="catalog.css">
+  <script defer src="ticket.js"></script>
+  <script defer src="pick-list-image.js"></script>
+  <script defer src="catalog.js"></script>
+</head>
+<body data-design="ticket">
+  <a class="skip" href="#catalog">直達商品型錄</a>
+  <div id="app"></div>
+  <noscript>
+    <main class="wrap">
+      <h1>CWT74 商品型錄</h1>
+      <p>請啟用 JavaScript 以查看商品、規格與價格。</p>
+      <p>12 月 12 日（六），臺大綜合體育館 1F J 區，之間工作室 J21–J22。</p>
+      <p><a href="../index.html">回之間工作室官網</a></p>
+    </main>
+  </noscript>
+  <dialog id="detail" class="modal" aria-labelledby="modal-title"></dialog>
+  <dialog id="pick-image-dialog" class="modal pick-image-dialog" aria-labelledby="pick-image-dialog-title">
+    <header class="pick-image-head">
+      <h2 id="pick-image-dialog-title">點貨 JPG</h2>
+      <button type="button" class="round pick-image-close" aria-label="關閉點貨 JPG">×</button>
+    </header>
+    <div class="pick-image-content">
+      <p class="pick-image-help">存圖後，到 J21–J22 出示給攤位人員點貨，現場結帳。清單不保留庫存。</p>
+      <p class="pick-image-status" role="status"></p>
+      <button type="button" class="pill pick-image-retry" hidden>重新生成</button>
+      <div class="pick-image-preview" role="region" aria-label="點貨圖預覽" tabindex="0" hidden>
+        <img alt="CWT74 點貨清單 JPG">
+      </div>
+      <p class="pick-image-share-status" role="status"></p>
+    </div>
+    <footer class="pick-image-actions" hidden>
+      <a class="pill primary pick-image-download" download="CWT74-點貨清單.jpg">下載 JPG</a>
+      <button type="button" class="pill pick-image-share" hidden>分享／存圖</button>
+    </footer>
+  </dialog>
+  <div id="snack" role="status" aria-live="polite"></div>
+</body>
+</html>
