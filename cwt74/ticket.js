@@ -59,7 +59,7 @@ function buildCatalogDownload() {
       <h2 id="catalog-download-title">完整版型錄</h2>
       <p id="catalog-download-meta">6 頁・26.4 MB</p>
     </div>
-    <a class="pill primary catalog-download-link" href="assets/cwt74-full-catalog.pdf" download="CWT74_完整商品型錄.pdf" aria-describedby="catalog-download-meta">
+    <a class="pill primary catalog-download-link" href="assets/cwt74-full-catalog.pdf?v=39cafac8" download="CWT74_完整商品型錄.pdf" aria-describedby="catalog-download-meta">
       <span aria-hidden="true">↓</span>下載完整型錄 PDF
     </a>
   </section>`;
