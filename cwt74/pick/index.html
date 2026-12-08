@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f3f0">
+  <meta name="description" content="挑選之間工作室 CWT74 商品，出示清單給 J21–J22 攤位人員現場撿貨與結帳。">
+  <title>CWT74 挑商品｜之間工作室</title>
+  <link rel="canonical" href="https://www.intrvlstudio.cc/cwt74/pick/">
+  <link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="pick.css?v=20261208-nfc">
+  <script type="module" src="pick.js?v=20261208-nfc"></script>
+</head>
+<body>
+  <main id="pick-app" class="pick-app">
+    <section id="products-screen" class="pick-screen" aria-labelledby="products-title">
+      <header class="pick-head pick-head--catalog">
+        <p class="pick-brand"><img src="../assets/logo.png" alt="" width="26" height="26">之間工作室 <span>CWT74</span></p>
+        <h1 id="products-title" tabindex="-1">挑商品</h1>
+      </header>
+      <div id="product-grid" class="product-grid" aria-label="CWT74 商品"></div>
+    </section>
+
+    <section id="review-screen" class="pick-screen pick-screen--compact" aria-labelledby="review-title" hidden>
+      <header class="pick-head pick-head--inner">
+        <button class="pick-back" type="button" data-back="products" aria-label="返回商品列表">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+        </button>
+        <h1 id="review-title" tabindex="-1">代購清單</h1>
+      </header>
+      <ul id="review-lines" class="pick-card review-lines" aria-label="已選商品"></ul>
+      <p id="empty-review" class="pick-card empty-review" hidden>清單還沒有商品。可以返回商品列表繼續挑選。</p>
+      <fieldset id="old-issue" class="pick-card issue-card" aria-describedby="old-issue-help">
+        <legend>有沒有多加糖的舊刊？</legend>
+        <p id="old-issue-help">帶《多加糖 EXTRA SUGAR》實體舊刊到場可折 NT$50。</p>
+        <div class="issue-options">
+          <label><input type="radio" name="has-old-issue" value="yes"><span>是</span></label>
+          <label><input type="radio" name="has-old-issue" value="no"><span>否</span></label>
+        </div>
+      </fieldset>
+      <dl id="review-summary" class="pick-card price-summary" aria-label="預估金額"></dl>
+    </section>
+
+    <section id="pickup-screen" class="pick-screen pick-screen--compact" aria-labelledby="pickup-title" hidden>
+      <header class="pick-head pick-head--inner">
+        <button class="pick-back" type="button" data-back="review" aria-label="返回代購清單">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+        </button>
+        <h1 id="pickup-title" tabindex="-1">撿貨清單</h1>
+      </header>
+      <p class="pickup-instruction">請出示給 <strong>J21–J22</strong> 攤位人員。</p>
+      <div class="pick-card pickup-card">
+        <dl class="pickup-meta">
+          <div><dt>清單編號</dt><dd id="pick-reference"></dd></div>
+          <div><dt>預估總額</dt><dd><strong id="pick-total"></strong><span id="pick-count" class="pickup-count"></span></dd></div>
+        </dl>
+        <ul id="pickup-lines" class="pickup-lines" aria-label="撿貨商品"></ul>
+      </div>
+      <dl id="pickup-summary" class="pickup-summary" aria-label="折扣明細"></dl>
+      <p class="pickup-note">商品依現場供應，金額由攤位人員核對後現場結帳。清單只儲存在這個瀏覽器。</p>
+    </section>
+  </main>
+
+  <div id="pick-footer" class="pick-footer" data-visible="false" aria-hidden="true" inert>
+    <button id="pick-next" class="pick-next" type="button" disabled>
+      <span class="pick-next-summary"><strong id="footer-count"></strong><small id="footer-total"></small></span>
+      <span id="next-label" class="pick-next-label">下一步</span>
+    </button>
+  </div>
+  <p id="pick-status" class="sr-only" role="status" aria-live="polite"></p>
+  <noscript><p class="pick-noscript">請啟用 JavaScript 使用撿貨清單。<a href="../">返回 CWT74 商品型錄</a></p></noscript>
+</body>
+</html>
