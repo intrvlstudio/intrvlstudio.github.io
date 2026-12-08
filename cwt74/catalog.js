@@ -13,29 +13,33 @@ const money = amount => 'NT$ ' + amount;
 const official = 'https://www.comicworld.com.tw/HotNews/1026';
 const listKey = 'cwt74-list';
 const listNumberKey = listKey + '-number';
+const legacyPostcardId = 'postcard';
+const mainPostcardId = 'postcard-main';
+const duoPostcardId = 'postcard-b';
 const listNumberAlphabet = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const listNumberPattern = new RegExp('^[' + listNumberAlphabet + ']{4}-[' + listNumberAlphabet + ']{4}$');
 const categories = ['全部', '組合購', '單件', '新刊', '紙品', '既刊', '角色周邊', '生活小物'];
 const products = [
-  ['book', 'B01', '多加糖＋', '新刊', 300, 'B5・48 頁｜彩色封面、黑白內頁、膠裝'],
-  ['bundle', 'A01', 'CWT74 新品組合包', '組合購', 450, '《多加糖＋》新刊 1 本＋黑白圓角厚卡組 1 包。', 500],
-  ['cards', 'B02', '黑白圓角厚卡組', '紙品', 200, '每包 6 張，固定 5 張＋隨機 1 張。隨機卡共 3 款，問號為未公開卡面示意。'],
-  ['postcard', 'B03', '明信片', '紙品', 50, '全版插畫，共 2 款，價格為單張。', null, ['postcard','postcard-b']],
-  ['cats', 'A02', '飯友組合購', '組合購', 180, '餅乾貓貓厚磚飯友，問號款與搖搖款各 1。', 200, ['cat-a', 'cat-b']],
-  ['cat-a', 'B04', '餅乾貓貓厚磚飯友・問號款', '角色周邊', 100, '5 × 5 cm 壓克力厚磚。'],
-  ['cat-b', 'B05', '餅乾貓貓厚磚飯友・搖搖款', '角色周邊', 100, '餅乾貓貓系列厚磚飯友。'],
-  ['stand-pair', 'A03', '就要弄死你立牌組合購', '組合購', 220, '強盜與小偷角色立牌各 1。', 240, ['stands']],
-  ['stand-a', 'B06', '就要弄死你・強盜立牌', '角色周邊', 120, '粉髮角色立牌。'],
-  ['stand-b', 'B07', '就要弄死你・小偷立牌', '角色周邊', 120, '黑髮角色立牌。'],
-  ['g77-195', 'B08', '多加糖 EXTRA SUGAR', '既刊', 100, 'A5・24 頁。'],
-  ['g77-194', 'B09', '窺 PRY：誘惑我的老公', '既刊', 200, 'B5・24 頁・全彩。'],
-  ['g77-116', 'B10', 'EXORCISM', '既刊', 250, '32 頁膠裝，附 3 張 A6 明信片。贈完為止。'],
-  ['g77-115', 'B11', '就要弄死你 CWT72 特別篇', '既刊', 250, 'B5・24 頁・全彩膠裝，附 2 張 A6 明信片。贈完為止。'],
-  ['g77-190', 'B12', '就要弄死你 CWT72 單面小卡組', '紙品', 40, '單面 4 款一套。'],
-  ['g77-191', 'B13', '外送夥伴即將抵達・雙面小卡組', '紙品', 50, '雙面 4 款一套。'],
-  ['g77-123', 'A04', '外送夥伴即將抵達・豪華組合包', '紙品', 200, 'A6 明信片 3 款、全斷貼紙 9 款、PVC 透卡與特別包裝。'],
-  ['g77-122', 'B14', '外送夥伴即將抵達・提式杯套', '生活小物', 200, '提式杯套，烏力複合布。'],
-  ['g77-121', 'B15', '就要弄死你・小偷周文 A3 海報', '紙品', 100, 'A3 角色海報。'],
+  ['book', 'A01', '多加糖＋', '新刊', 300, 'B5・48 頁｜彩色封面、黑白內頁、膠裝'],
+  ['bundle', 'D01', 'CWT74 新品組合包', '組合購', 450, '《多加糖＋》新刊 1 本＋黑白圓角厚卡組 1 包。', 500],
+  ['cards', 'B01', '黑白圓角厚卡組', '紙品', 200, '每包 6 張，固定 5 張＋隨機 1 張。隨機卡共 3 款，問號為未公開卡面示意。'],
+  [mainPostcardId, 'B02', '明信片・主視覺', '紙品', 50, '全版插畫，價格為單張。', null, ['postcard']],
+  [duoPostcardId, 'B03', '明信片・雙人互動', '紙品', 50, '全版插畫，價格為單張。'],
+  ['cats', 'D02', '飯友組合購', '組合購', 180, '餅乾貓貓厚磚飯友，問號款與搖搖款各 1。', 200, ['cat-a', 'cat-b']],
+  ['cat-a', 'C01', '餅乾貓貓厚磚飯友・問號款', '角色周邊', 100, '5 × 5 cm 壓克力厚磚。'],
+  ['cat-b', 'C02', '餅乾貓貓厚磚飯友・搖搖款', '角色周邊', 100, '餅乾貓貓系列厚磚飯友。'],
+  ['stand-pair', 'D03', '就要弄死你立牌組合購', '組合購', 220, '強盜與小偷角色立牌各 1。', 240, ['stands']],
+  ['stand-a', 'C03', '就要弄死你・強盜立牌', '角色周邊', 120, '粉髮角色立牌。'],
+  ['stand-b', 'C04', '就要弄死你・小偷立牌', '角色周邊', 120, '黑髮角色立牌。'],
+  ['g77-195', 'A02', '多加糖 EXTRA SUGAR', '既刊', 100, 'A5・24 頁。'],
+  ['g77-194', 'A03', '窺 PRY：誘惑我的老公', '既刊', 200, 'B5・24 頁・全彩。'],
+  ['g77-116', 'A04', 'EXORCISM', '既刊', 250, '32 頁膠裝，附 3 張 A6 明信片。贈完為止。'],
+  ['g77-115', 'A05', '就要弄死你 CWT72 特別篇', '既刊', 250, 'B5・24 頁・全彩膠裝，附 2 張 A6 明信片。贈完為止。'],
+  ['g77-190', 'B04', '就要弄死你 CWT72 單面小卡組', '紙品', 40, '單面 4 款一套。'],
+  ['g77-191', 'B05', '外送夥伴即將抵達・雙面小卡組', '紙品', 50, '雙面 4 款一套。'],
+  ['g77-123', 'D04', '外送夥伴即將抵達・豪華組合包', '紙品', 200, 'A6 明信片 3 款、全斷貼紙 9 款、PVC 透卡與特別包裝。'],
+  ['g77-122', 'D05', '外送夥伴即將抵達・提式杯套', '生活小物', 200, '提式杯套，烏力複合布。'],
+  ['g77-121', 'B06', '就要弄死你・小偷周文 A3 海報', '紙品', 100, 'A3 角色海報。'],
 ].map(([id, productNumber, name, category, price, spec, regular, images]) => ({
   id, productNumber, name, category, price, spec, regular,
   images: images ?? [id],
@@ -59,7 +63,8 @@ function loadQuantities() {
     const entries = Array.isArray(stored)
       ? stored.map(id => [id, 1])
       : Object.entries(stored ?? {});
-    return new Map(entries.filter(([id, count]) => items.has(id) && Number.isSafeInteger(count) && count > 0));
+    return new Map(entries.filter(([id, count]) =>
+      (items.has(id) || id === legacyPostcardId) && Number.isSafeInteger(count) && count > 0));
   } catch {
     return new Map();
   }
@@ -154,11 +159,15 @@ function priceLabel(product) {
 function productQuantityLabel(name, count) {
   return name + '，清單 ' + count + ' 件';
 }
+function productCode(product) {
+  return '<span class="product-code">' + product.productNumber + '</span>';
+}
+
 function productCard(product) {
-  const {id, name, category} = product;
+  const {id, name, category, productNumber} = product;
   const count = quantityOf(id);
-  return '<article class="product" data-product="' + id + '"><button class="product-open" type="button" data-product="' + id + '" aria-label="查看 ' + name + '，' + money(product.price) + '">' +
-    media(product, 'grid-image') + '<span class="product-info"><small>' + category + '</small><strong>' + name + '</strong><span class="price">' +
+  return '<article class="product" data-product="' + id + '"><button class="product-open" type="button" data-product="' + id + '" aria-label="查看 ' + productNumber + ' ' + name + '，' + money(product.price) + '">' +
+    media(product, 'grid-image') + '<span class="product-info"><small>' + productCode(product) + ' · ' + category + '</small><strong>' + name + '</strong><span class="price">' +
     priceLabel(product) + '</span></span></button>' +
     '<div class="product-controls" role="group" aria-label="' + productQuantityLabel(name, count) + '">' +
     '<button class="product-add" type="button" data-add="' + id + '" aria-label="將 ' + name + ' 加入代購清單 1 件">' +
@@ -403,12 +412,16 @@ function updateProductCardQuantity(id, count) {
   decrease.disabled = count === 0;
 }
 
-function setQuantity(id, count) {
-  if (!items.has(id) || !Number.isSafeInteger(count) || count < 0 || count === quantityOf(id)) return false;
-  if (count === 0) quantities.delete(id);
-  else quantities.set(id, count);
+function saveQuantities() {
   try { localStorage.setItem(listKey, JSON.stringify(Object.fromEntries(quantities))); } catch {}
   updateCount();
+}
+
+function setQuantity(id, count) {
+  if (!(items.has(id) || id === legacyPostcardId) || !Number.isSafeInteger(count) || count < 0 || count === quantityOf(id)) return false;
+  if (count === 0) quantities.delete(id);
+  else quantities.set(id, count);
+  saveQuantities();
   updateProductCardQuantity(id, count);
   return true;
 }
@@ -474,7 +487,7 @@ function productContents(id, mobile = false) {
   const headingId = mobile ? 'product-detail-name' : 'modal-title';
   const notice = '<p class="detail-notice" id="detail-snack" role="status"></p>';
   const images = '<div class="detail-art">' + media(product) + '</div>';
-  const description = '<p class="kicker">' + product.category + '</p><h2 id="' + headingId + '">' + product.name +
+  const description = '<p class="kicker">' + productCode(product) + ' · ' + product.category + '</p><h2 id="' + headingId + '">' + product.name +
     '</h2><p class="price">' + priceLabel(product) + '</p><p>' + product.spec + '</p>';
   const quantity = '<div class="detail-quantity"><p id="detail-quantity-label">清單數量</p><div class="quantity-stepper" role="group" aria-labelledby="detail-quantity-label">' +
     '<button type="button" data-adjust="-1" data-sku="' + id + '" aria-label="減少 1 件"' + (count === 0 ? ' disabled' : '') + '>−</button>' +
@@ -499,23 +512,45 @@ function showProduct(id, from) {
   openModal(productContents(id), 'product', from);
 }
 
+function legacyPostcardForm(count, mobile) {
+  const main = items.get(mainPostcardId);
+  const duo = items.get(duoPostcardId);
+  const inputId = mobile ? 'legacy-postcard-main-mobile' : 'legacy-postcard-main';
+  return `<form class="legacy-postcards" data-legacy-postcards>
+    <h3>確認明信片款式</h3>
+    <p>舊清單有 ${count} 張明信片。請填 B02 的張數，剩下會分給 B03。總張數會保留。</p>
+    <div class="legacy-postcard-options">
+      <label><img src="${productAsset(main.images[0])}" alt=""><span>${productCode(main)} 主視覺</span>
+        <input id="${inputId}" name="mainCopies" type="number" inputmode="numeric" min="0" max="${count}" step="1" required></label>
+      <div><img src="${productAsset(duo.images[0])}" alt=""><span>${productCode(duo)} 雙人互動</span>
+        <output for="${inputId}" aria-label="B03 張數">–</output></div>
+    </div>
+    <div class="legacy-postcard-actions"><button class="pill primary" type="submit">套用款式</button>
+      <button class="pill" type="button" data-remove="${legacyPostcardId}">移除舊明信片</button></div>
+  </form>`;
+}
+
 function listContents(visitAttributes, mobile = false) {
-  const body = [...quantities].map(([id, count]) => {
+  const pending = quantityOf(legacyPostcardId);
+  const saved = [...quantities].filter(([id]) => id !== legacyPostcardId);
+  const body = saved.map(([id, count]) => {
     const product = items.get(id);
     return '<li class="list-row" data-list-item="' + id + '"><button class="list-product" type="button" data-product="' + id + '">' +
-      product.name + '</button><span class="list-qty">' + count + ' 件</span><strong class="list-price">' +
+      productCode(product) + ' ' + product.name + '</button><span class="list-qty">' + count + ' 件</span><strong class="list-price">' +
       money(product.price * count) + '</strong><button class="round list-remove" type="button" data-remove="' +
       id + '" aria-label="從代購清單移除 ' + product.name + '">×</button></li>';
   }).join('');
-  const total = [...quantities].reduce((sum, [id, count]) => sum + items.get(id).price * count, 0);
-  const exportButton = body
+  const total = saved.reduce((sum, [id, count]) => sum + items.get(id).price * count,
+    pending * items.get(mainPostcardId).price);
+  const exportButton = body && !pending
     ? '<button class="pill primary list-export" type="button" data-pick-image' + (mobile ? '' : ' aria-haspopup="dialog"') + '>生成點貨 JPG</button>'
     : '';
   const actions = '<div class="list-total"><span class="list-count-value">共 ' + listCount() + ' 件</span><span>合計 <strong>' + money(total) + '</strong></span></div>' +
     '<div class="list-export-actions">' + exportButton +
     '<a class="pill list-visit" href="#visit" ' + visitAttributes + '>看找攤資訊 ↗</a></div>';
-  return '<p>確認品項與數量後，可生成點貨 JPG，存圖到 J21–J22 出示。現場結帳，清單不保留庫存。</p>' +
-    (body ? '<ul>' + body + '</ul>' : '<p class="empty">你的清單還沒有商品。</p>') +
+  return '<p>確認品項與數量後，可生成點貨 JPG，存圖到 J21–J22 出示。商品編號已更新，若已存過舊圖，請重新下載。清單不保留庫存。</p>' +
+    (pending ? legacyPostcardForm(pending, mobile) : '') +
+    (body ? '<ul>' + body + '</ul>' : pending ? '' : '<p class="empty">你的清單還沒有商品。</p>') +
     (mobile ? '<div class="mobile-flow-actions mobile-list-actions">' + actions + '</div>' : actions);
 }
 function showList(from) {
@@ -558,9 +593,9 @@ function pickImageIsOpen() {
 }
 
 function getPickListNumber(entries) {
-  const signature = JSON.stringify(entries
+  const signature = JSON.stringify(['pos', entries
     .map(({ productNumber, quantity, unitPrice }) => [productNumber, quantity, unitPrice])
-    .sort(([first], [second]) => first.localeCompare(second)));
+    .sort(([first], [second]) => first.localeCompare(second))]);
   let record = unsavedListNumber;
   try { record ??= JSON.parse(localStorage.getItem(listNumberKey)); } catch {}
   if (record?.signature === signature && listNumberPattern.test(record.code)) return record.code;
@@ -586,6 +621,10 @@ function getPickListNumber(entries) {
 async function generatePickImage() {
   const run = ++pickImageRun;
   resetPickImage();
+  if (quantityOf(legacyPostcardId)) {
+    pickImageStatus.textContent = '請返回代購清單，確認明信片款式後再生成。';
+    return;
+  }
   if (!quantities.size) {
     pickImageStatus.textContent = '代購清單還沒有商品，請回清單查看。';
     return;
@@ -681,7 +720,8 @@ function screenForHash(hash) {
   if (hash === listHash) return {view: 'shopping-list'};
   if (hash === pickImageHash) return {view: 'pick-image'};
   if (hash === mapHash) return {view: 'visit-map'};
-  const id = hash.startsWith('#product/') ? hash.slice(9) : '';
+  const product = hash.startsWith('#product/') ? hash.slice(9) : '';
+  const id = product === legacyPostcardId ? mainPostcardId : product;
   if (items.has(id)) return {view: 'product-detail', id};
 }
 
@@ -873,6 +913,45 @@ function updateListTriggerSemantics() {
     else trigger.setAttribute('aria-haspopup', 'dialog');
   }
 }
+function refreshListAfterLegacyChange() {
+  const container = listPage.hidden ? dialog : listPage;
+  if (listPage.hidden) showList();
+  else renderListPage();
+  (container.querySelector('[data-pick-image]') ?? container.querySelector('a[href="#visit"]'))?.focus();
+}
+
+document.addEventListener('input', event => {
+  const input = event.target;
+  const form = input.closest('[data-legacy-postcards]');
+  if (!form) return;
+  input.setCustomValidity('');
+  form.querySelector('output').value = input.value && input.validity.valid
+    ? quantityOf(legacyPostcardId) - input.valueAsNumber : '–';
+});
+
+document.addEventListener('submit', event => {
+  if (!event.target.matches('[data-legacy-postcards]')) return;
+  event.preventDefault();
+  const input = event.target.elements.mainCopies;
+  const main = input.valueAsNumber;
+  const remaining = quantityOf(legacyPostcardId) - main;
+  if (!Number.isSafeInteger(main) || main < 0 || remaining < 0) return;
+  const mainTotal = quantityOf(mainPostcardId) + main;
+  const duoTotal = quantityOf(duoPostcardId) + remaining;
+  if (!Number.isSafeInteger(mainTotal) || !Number.isSafeInteger(duoTotal)) {
+    input.setCustomValidity('此款張數過大，請先移除多餘品項。');
+    input.reportValidity();
+    return;
+  }
+  quantities.delete(legacyPostcardId);
+  if (mainTotal) quantities.set(mainPostcardId, mainTotal);
+  if (duoTotal) quantities.set(duoPostcardId, duoTotal);
+  saveQuantities();
+  updateProductCardQuantity(mainPostcardId, mainTotal);
+  updateProductCardQuantity(duoPostcardId, duoTotal);
+  refreshListAfterLegacyChange();
+});
+
 document.addEventListener('click', event => {
   const target = event.target.closest('button, a[data-close], a[data-list-visit]');
   if (!target) return;
@@ -910,6 +989,11 @@ document.addEventListener('click', event => {
   }
   if (target.dataset.add) return adjustQuantity(target.dataset.add, 1);
   if (target.dataset.adjust) return adjustQuantity(target.dataset.sku, Number(target.dataset.adjust));
+  if (target.dataset.remove === legacyPostcardId) {
+    setQuantity(legacyPostcardId, 0);
+    refreshListAfterLegacyChange();
+    return;
+  }
   if (target.dataset.remove) {
     const row = target.closest('.list-row');
     const nearby = row.nextElementSibling || row.previousElementSibling;

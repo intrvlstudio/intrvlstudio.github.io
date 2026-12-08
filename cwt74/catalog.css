@@ -659,6 +659,13 @@ img[data-art="g77-195"] { --subject:polygon(12% 31.7%,65.9% 20.9%,87.2% 68.5%,34
   padding: 11px 5px 11px clamp(8px, 1.1vw, 15px);
 }
 .product-info small { color: var(--muted); font-size: clamp(10px, 1vw, 12px); }
+.product-code {
+  display: inline-block;
+  color: var(--ink);
+  font-family: Poppins, sans-serif;
+  font-weight: 700;
+  white-space: nowrap;
+}
 .product-info strong { font-size: clamp(13px, 1.25vw, 17px); line-height: 1.31; overflow-wrap: anywhere; }
 .product-info .price { font-size: clamp(11px, 1.05vw, 15px); }
 .product-info .price s { display: block; }
@@ -799,6 +806,66 @@ img[data-art="g77-195"] { --subject:polygon(12% 31.7%,65.9% 20.9%,87.2% 68.5%,34
 .list-qty { color: var(--muted); white-space: nowrap; }
 .list-price { white-space: nowrap; }
 .list-remove:hover { background-color: #f2f2f2; }
+.legacy-postcards {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: clamp(12px, 3vw, 18px);
+  border: 1px solid var(--flow-edge, var(--edge));
+  border-radius: 14px;
+  background: var(--surface);
+}
+.legacy-postcards h3 { margin: 0; font-size: 16px; }
+.legacy-postcards p { color: var(--muted); font-size: 14px; }
+.legacy-postcard-options { display: grid; gap: 8px; }
+.legacy-postcard-options > * {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) clamp(64px, 21vw, 96px);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.legacy-postcard-options img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: var(--paper);
+}
+.legacy-postcard-options :is(input, output) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.legacy-postcard-options input {
+  border: 1px solid var(--flow-edge, var(--edge));
+  border-radius: 8px;
+  background: var(--surface);
+}
+.legacy-postcard-options input:focus {
+  outline: 2px solid var(--flow-blue, var(--ink));
+  outline-offset: 2px;
+}
+.legacy-postcard-options output { display: grid; place-items: center; }
+.legacy-postcard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.legacy-postcard-actions .pill { scroll-margin-block-end: 88px; }
+.mobile-flow-page .legacy-postcards .primary {
+  border-color: var(--flow-blue);
+  background: var(--flow-blue);
+  color: var(--surface);
+}
 #snack {
   bottom: max(18px, env(safe-area-inset-bottom));
   width: max-content;
