@@ -1,6 +1,7 @@
 import { products, productAsset, photoSizes } from '../products.mjs';
 import { createPickReference, isPickReference, priceOrder } from './pricing.mjs';
 
+const pickCutouts = new Set(['g77-115', 'g77-116', 'g77-121', 'g77-194', 'g77-195']);
 const draftKey = 'cwt74-nfc-pick-v1';
 const quantityLimit = Math.floor(Number.MAX_SAFE_INTEGER / 100000);
 const pageSettleMs = 300;
@@ -60,7 +61,7 @@ function photo(key, lazy) {
   img.decoding = 'async';
   if (lazy) img.loading = 'lazy';
   img.draggable = false;
-  img.src = `../${productAsset(key)}`;
+  img.src = pickCutouts.has(key) ? `../assets/pick-cutout/${key}.webp` : `../${productAsset(key)}`;
   return img;
 }
 
